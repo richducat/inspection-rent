@@ -3,7 +3,17 @@
 The living ledger. Update it at the end of every session, in the same PR as the work.
 Newest entry first. Dates and times are UTC. A reader should be able to start from here alone.
 
-## Last updated: 2026-09-24 23:35 UTC (Claude Code session on the owner's Mac; everything below the merges is on `main`)
+## Last updated: 2026-12-03 00:40 UTC (Codex; scoped password-reset ship)
+
+### Password reset shipped (2026-12-03 00:40 UTC)
+
+- **Accounts API [#3](https://github.com/richducat/hip-accounts-api/pull/3):** deployed merged source `aee9957b4c8a68a44250ab8184f1de4a131393c7` to the existing Passenger app **before** the frontend. Previous tracked source matched `d2afc20` (plus two untouched backup files). Captured the previous source and a fresh WAL-safe database snapshot first; snapshot integrity is `ok`. Dependency manifests matched, so no host install or configuration change was needed.
+- **Live API verified:** `https://accounts.eb28.co/health` HTTP 200 with `mail:true`; `/auth/forgot` returns 400 for an empty identifier and 200 `{ok:true}` for a clearly fake identifier. Remote source files match merged main. No email or password change was triggered.
+- **App [#14](https://github.com/richducat/home-inspection-assistant/pull/14):** source `89920610f152c228362b5591d64c7541bfeafdd6`, inspection-rent deploy `2d01d661e8b6e0989bf27cd4dbdb5fedc96da56c`; [Pages run 47005041349](https://github.com/richducat/inspection-rent/actions/runs/47005041349) succeeded. The normal `https://inspection.rent/app/` URL returns 200, and the entry assets plus lazy LoginScreen chunk match the published files and use `accounts.eb28.co`.
+- **Checks:** server 80/80 tests; app baseline 485/485, merged app 489/489; score 100/100. Production initial JS 132,857 bytes gzip (129.7 KB), below the 133,120-byte limit. `npm run mobilecheck`: all measured surfaces fit 375 px (the wind-mit PDF button was absent, so that preview was skipped). Live sign-in, forgot, and new-password forms fit both 320 and 375 px; zero runtime errors and zero auth submissions. The reset query is removed from the address bar.
+- **Rollback ready:** saved previous API src + manifest and exact app revert command in the private local handoff `~/hermes-handoff/2026-12-02/ig-password-reset-rollback.md`; full report `ig-password-reset-ship.md`. Restore previous src and restart Passenger for API rollback; revert only `2d01d66` for app rollback. Do not restore the database unless corruption is proven. No rollback was run.
+- **Still unverified:** mailbox delivery and a completed password reset / subsequent sign-in. No real or monitor password was changed. This was a web ship only; no payment changes, customer messages, unrelated merges, or source-repository pushes.
+
 
 ### Instant permit lookups (2026-09-24 UTC)
 
